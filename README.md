@@ -1,70 +1,210 @@
-# Getting Started with Create React App
+# InvoiceZA
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack invoicing and payment tracking system built for South African SMMEs.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-18-61dafb?style=flat&logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat&logo=node.js)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479a1?style=flat&logo=mysql)
+![JWT](https://img.shields.io/badge/Auth-JWT-orange?style=flat)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+InvoiceZA is a SMME-focused invoicing platform that allows small South African businesses to create invoices, track payments, manage clients, generate quotes, and produce SARS-ready tax reports — all from a single dashboard.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Built as a full-stack portfolio project by **Lungile Sibitani**.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Features
 
-### `npm run build`
+### SMME Dashboard
+- Secure registration and login with JWT authentication
+- Revenue overview with bar chart (last 6 months)
+- Stats cards: total invoices, paid, unpaid, overdue
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Invoices
+- Create, edit, and delete invoices with auto-numbering (INV-YYYYMM-XXXX)
+- VAT 15% automatically calculated
+- Filter by All / Paid / Unpaid / Overdue
+- Preview invoice before downloading
+- Download invoice as PDF (with business logo)
+- Email invoice directly to client via Gmail SMTP
+- Export all invoices to Excel
+- Mark invoice as paid with one click
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Quotes
+- Create quotes with auto-numbering (QTE-YYYYMM-XXXX)
+- Accept or decline quotes
+- Convert accepted quote to invoice with one click
+- Expiry date tracking
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Clients
+- Full client CRUD (create, read, update, delete)
+- Client portal — clients register and log in to view their own invoices
+- Clients can download their invoice PDFs from the portal
 
-### `npm run eject`
+### SARS Tax Report
+- VAT summary for the current SA tax year (March to February)
+- Custom date range filter
+- VAT201 return periods (2-monthly breakdown)
+- Monthly revenue breakdown
+- Revenue by client with percentage paid
+- Export to PDF and Excel for accountant or SARS submission
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Notifications
+- Real-time notification bell with unread count
+- Alerts for: quote created, quote converted, invoice created
+- Mark individual or all notifications as read
+- Auto-polls every 30 seconds
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Theme
+- Toggle between dark and light mode
+- Smooth transitions across the entire UI
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Business Profile
+- Set business name, address, VAT number
+- Upload business logo (used on PDF invoices)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## Tech Stack
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Layer     | Technology                          |
+|-----------|--------------------------------------|
+| Frontend  | React 18, React Router, Axios        |
+| Styling   | Inline styles with theme system      |
+| Charts    | Recharts                             |
+| PDF       | jsPDF + jspdf-autotable              |
+| Excel     | SheetJS (xlsx)                       |
+| Backend   | Node.js, Express.js                  |
+| Database  | MySQL 8.0                            |
+| Auth      | JWT + bcryptjs                       |
+| Email     | Nodemailer (Gmail SMTP)              |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## Database Schema
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```
+users           — SMME accounts
+clients         — Clients belonging to each SMME
+client_users    — Client portal accounts
+invoices        — Invoices with VAT, status, due dates
+invoice_items   — Line items per invoice
+quotes          — Quotes with expiry and conversion tracking
+quote_items     — Line items per quote
+notifications   — In-app notification system
+```
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Getting Started
 
-### Making a Progressive Web App
+### Prerequisites
+- Node.js 18+
+- MySQL 8.0
+- Gmail account (for email sending)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Backend Setup
 
-### Advanced Configuration
+```bash
+cd invoiceza-backend
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Create a `.env` file:
+```env
+PORT=5000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=invoiceza
+JWT_SECRET=your_jwt_secret
+SMTP_USER=your_gmail@gmail.com
+SMTP_PASS=your_app_password
+NODE_ENV=development
+```
 
-### Deployment
+Create the database:
+```bash
+mysql -u root -p < database.sql
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Start the backend:
+```bash
+npm run dev
+```
 
-### `npm run build` fails to minify
+### Frontend Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+cd invoiceza-frontend
+npm install
+npm start
+```
+
+The app runs at http://localhost:3000  
+The API runs at http://localhost:5000
+
+---
+
+## Project Structure
+
+```
+invoiceza-backend/
+├── config/db.js
+├── middleware/auth.js
+├── routes/
+│   ├── auth.js
+│   ├── clients.js
+│   ├── invoices.js
+│   ├── quotes.js
+│   ├── email.js
+│   ├── tax.js
+│   ├── notifications.js
+│   ├── clientAuth.js
+│   └── clientInvoices.js
+└── server.js
+
+invoiceza-frontend/src/
+├── context/
+│   ├── AuthContext.js
+│   └── ThemeContext.js
+├── components/
+│   ├── Layout.js
+│   ├── NotificationBell.js
+│   └── InvoicePreview.js
+├── pages/
+│   ├── Dashboard.js
+│   ├── Invoices.js
+│   ├── Quotes.js
+│   ├── Clients.js
+│   ├── Profile.js
+│   ├── TaxReport.js
+│   ├── Login.js
+│   ├── Register.js
+│   ├── ClientLogin.js
+│   ├── ClientRegister.js
+│   └── ClientDashboard.js
+└── utils/
+    ├── generatePDF.js
+    └── exportExcel.js
+```
+
+---
+
+## Author
+
+**Lungile Sibitani**  
+Full Stack Developer | National Diploma Computer Science (TUT)  
+Email: Lungilehappiness8@gmail.com  
+LinkedIn: https://linkedin.com/in/lungilehappiness-006a05244  
+Portfolio: https://lungilesibitani.github.io
+
+---
+
+## License
+
+This project is for portfolio and educational purposes.
